@@ -1,0 +1,21 @@
+{
+  "name": "capstone-project",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "shagun",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "method-override": "^3.0.0",
+    "node-fetch": "^3.3.2",
+    "nodemon": "^3.1.14"
+  }
+}

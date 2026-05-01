@@ -1,0 +1,22 @@
+.container{
+  margin: 20px 20px;
+  padding: 20px 10px;
+  display: flex;
+  /* border: 2px solid red; */
+  justify-content: center;
+  border: 1px solid grey;
+}
+
+.container form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.display{
+  display: none;
+  width: 22rem;
+  height: 90vh;
+  background-color: rgb(216, 209, 209);
+  border-radius: 15px;
+}

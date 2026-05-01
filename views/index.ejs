@@ -1,0 +1,93 @@
+<%- include("partials/header.ejs") %>
+
+<button class="btn-success m-2 " id="disp">Add blog</button>
+<script>
+ let btn = document.getElementById("disp"); 
+
+ btn.addEventListener("click",()=>{ 
+
+  let display = document.querySelector(".display")  
+display.style.display = "block"; 
+
+
+}) 
+</script>
+<div class="container mt-4 display">
+
+  <!-- ✅ Form switches between ADD and EDIT mode -->
+  <% if(locals.editBlog && editBlog){ %>
+
+    <!-- EDIT FORM -->
+    <h4 class="mb-3">Edit Blog</h4>
+    <form action="/blogs/<%= editBlog.id %>?_method=PUT" method="POST">
+      <label>Username</label><br>
+      <input type="text" name="username" value="<%= editBlog.name %>" class="form-control mb-2" required><br>
+
+      <label>Email</label><br>
+      <input type="email" name="email" value="<%= editBlog.email %>" class="form-control mb-2" required><br>
+
+      <label>Content</label><br>
+      <textarea name="content" cols="50" rows="6" class="form-control mb-2" required><%= editBlog.content %></textarea>
+
+      <button type="submit" class="btn btn-success">Save Changes</button>
+      
+      <a href="/blogs" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+
+  <% } else { %>
+
+    <!-- ADD FORM -->
+    <h4 class="mb-3">Add Blog</h4>
+    <form action="/submit" method="POST">
+      <label>Username</label><br>
+      <input type="text" placeholder="Enter your name" name="username" class="form-control mb-2" required><br>
+
+      <label>Email</label><br>
+      <input type="email" placeholder="Enter your email" name="email" class="form-control mb-2" required><br>
+
+      <label>Content</label><br>
+      <textarea name="content" cols="50" rows="6" class="form-control mb-2" required></textarea>
+    
+      <button type="submit" class="btn btn-primary ">Post</button>
+ <a href="/blogs" class="btn btn-secondary m-2 p-2">Cancel</a></div>
+
+
+  <% } %>
+
+</div>
+
+<!-- BLOG CARDS -->
+<div class="row mt-4 mx-2">
+  <% if(locals.data){ %>
+    <% data.forEach((obj) => { %>
+
+      <div class="card col-12 col-sm-6 col-md-4 col-lg-3 mx-2 mb-3" style="width: 18rem;">
+        <div class="card-body">
+
+          <h5 class="card-title">Blog #<%= obj.id %></h5>
+          <h6 class="card-subtitle mb-2 text-muted"><%= obj.name %></h6>
+          <p class="card-text"><%= obj.content %></p>
+
+          <p class="text-muted" style="font-size:0.8rem;">
+            Created: <%= obj.date %>
+            <% if(obj.updatedAt){ %>
+              <br>Updated: <%= obj.updatedAt %>   <!-- ✅ show updated time if edited -->
+            <% } %>
+          </p>
+
+          <!-- ✅ Edit Button -->
+          <a href="/blogs/<%= obj.id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+
+          <!-- ✅ Delete Form -->
+          <form action="/blogs/<%= obj.id %>?_method=DELETE" method="POST" class="d-inline">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+
+        </div>
+      </div>
+
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include("partials/footer.ejs") %>
